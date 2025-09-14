@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Contactos</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" type="image/png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<script>
+    //Check that service workers are supported
+    if ("serviceWorker" in navigator) {
+        //Use the window load event to keep the page load performance
+
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js");
+        });
+    };
+</script>
+
+<body>
+  <header>
+    <h1>Agenda de Contactos</h1>
+    <div class="input-container">
+      <form id="new-contact-form">
+        <input type="text" id="name-input" placeholder="Nombre" required />
+        <input type="text" id="phone-input" placeholder="Teléfono" required />
+        <input type="email" id="email-input" placeholder="Correo" required />
+        <input type="submit" value="Añadir" />
+      </form>
+      <input type="text" id="search" placeholder="Buscar..." />
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-list">
+      <h2>Contactos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="contacts"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"
+        integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="index.js"></script>
+</body>
+
+</html>
